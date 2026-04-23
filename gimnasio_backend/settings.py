@@ -1,5 +1,6 @@
 from pathlib import Path
 from decouple import config
+from datetime import timedelta
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -20,6 +21,7 @@ INSTALLED_APPS = [
     # Librerías
     'rest_framework',
     'rest_framework_simplejwt',
+    'rest_framework_simplejwt.token_blacklist',
     # Apps del proyecto
     'usuarios',
     'autenticacion',
@@ -98,3 +100,14 @@ USE_TZ = True
 STATIC_URL = 'static/'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# Configuración de JWT
+SIMPLE_JWT = {
+    'ACCESS_TOKEN_LIFETIME':  timedelta(hours=1),   # token válido 8 horas
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=1),    # refresh válido 1 día
+    'ROTATE_REFRESH_TOKENS':  True,                 # genera nuevo refresh en cada uso
+    'BLACKLIST_AFTER_ROTATION': True,               # invalida el anterior
+    'AUTH_HEADER_TYPES': ('Bearer',),
+    'USER_ID_FIELD': 'ci',                          # identificador
+    'USER_ID_CLAIM': 'user_id',
+}
